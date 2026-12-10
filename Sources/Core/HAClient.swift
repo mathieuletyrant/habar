@@ -523,16 +523,18 @@ final class HAClient {
 
     // MARK: - Cameras
 
-    /// Snapshots every 2 s while open, every 60 s in background so reopening is instant. Last frame is cached on disk.
+    /// Snapshots every 2 s while open, none while closed: each snapshot wakes battery cameras
+    /// (e.g. Reolink behind a Home Hub) and drains them. Reopening shows the last frame, cached on disk.
     private func startCameraLoop() {
         cameraLoop?.cancel()
+        guard isOpen else { return }
         cameraLoop = Task {
             while !Task.isCancelled {
                 let ids = tiles.filter { $0.kind == .camera }.map(\.entityId)
                 await withTaskGroup(of: Void.self) { group in
                     for id in ids { group.addTask { await self.refreshCamera(id) } }
                 }
-                try? await Task.sleep(for: .seconds(isOpen ? 2 : 60))
+                try? await Task.sleep(for: .seconds(2))
             }
         }
     }

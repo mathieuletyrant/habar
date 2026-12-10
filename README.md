@@ -6,7 +6,7 @@ A native macOS menu bar app for [Home Assistant](https://www.home-assistant.io).
 
 - ⚡ **Live**: one persistent WebSocket (`subscribe_entities`), no polling. The popover opens already up to date.
 - 🌡️ **Sensors and toggles**: Control Center–style tiles. Tap a light, switch or fan to toggle it.
-- 📹 **Cameras**: snapshot grid, click to enlarge. Refreshed every 2 s while open, every 60 s in the background, and the last frame is cached on disk so reopening is instant.
+- 📹 **Cameras**: snapshot grid, click to enlarge. Refreshed every 2 s while open and never in the background (each snapshot wakes battery cameras); the last frame is cached on disk so reopening is instant.
 - ♨️ **Climate**: thermostats, ACs and heaters as compact tiles named after their room; click for mode and target.
 - 🛡️ **Alarm**: a header badge; arm without a code, disarm with your PIN (asked only when HA requires one).
 - 🔌 **Rooms**: every HA room with its temperature, humidity and live power (from your HA Energy dashboard, same source and hierarchy as HA's power flow card).
